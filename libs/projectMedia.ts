@@ -39,7 +39,7 @@ const categoryNames: Record<string, string> = {
 };
 
 export function resolveProjectMedia(value: string, brand: ProjectBrand, type: "image" | "video" | "pdf" = "image") {
-  if (/^https?:\/\//i.test(value)) return value;
+  if (value.startsWith("/portfolio/") || /^https?:\/\//i.test(value)) return value;
   const source = mediaSources[brand];
   const resource = type === "video" ? "video" : "image";
   const version = type === "video" ? source.videoVersion : source.imageVersion;
